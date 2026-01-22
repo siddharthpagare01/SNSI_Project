@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SNSI User Dashboard</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            background: #2e7d32;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+        #container {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+        #map {
+            flex: 2;
+        }
+        #panel {
+            flex: 1;
+            padding: 15px;
+            border-left: 1px solid #ccc;
+        }
+        .box {
+            margin-bottom: 20px;
+        }
+        .snsi {
+            font-size: 28px;
+            font-weight: bold;
+            color: #2e7d32;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>Soil Nutrient Suitability Index (SNSI)</h2>
+    <p>User Dashboard – District View</p>
+</header>
+
+<div id="container">
+
+    <!-- MAP -->
+    <div id="map"></div>
+
+    <!-- INFO PANEL -->
+    <div id="panel">
+
+        <div class="box">
+            <h3>District SNSI</h3>
+            <div id="snsiValue" class="snsi">--</div>
+        </div>
+
+        <div class="box">
+            <h3>SNSI Interpretation</h3>
+            <p id="snsiCategory">--</p>
+        </div>
+
+        <div class="box">
+            <h3>SNSI Graph</h3>
+            <canvas id="snsiChart"></canvas>
+        </div>
+
+    </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Project JS files -->
+<script src="map.js"></script>
+<script src="charts.js"></script>
+
+<script>
+    // -------------------------------
+    // INIT MAP
+    // -------------------------------
+    const map = initMap("map");
+
+    // -------------------------------
+    // UPDATE SNSI PANEL (called from map.js)
+    // -------------------------------
+    function updateSNSI(snsi) {
+        document.getElementById("snsiValue").innerText = snsi + " / 100";
+
+        let category = "Excellent";
+        if (snsi <= 20) category = "Very Poor";
+        else if (snsi <= 40) category = "Poor";
+        else if (snsi <= 60) category = "Moderate";
+        else if (snsi <= 80) category = "Good";
+
+        document.getElementById("snsiCategory").innerText = category;
+
+        // Draw chart using charts.js
+        drawUserSNSIChart("snsiChart", snsi);
+    }
+    // -------------------------------
+    loadUserMap(map);
+</script>
+</body>
+</html>
+
+
+    // -------------------------------

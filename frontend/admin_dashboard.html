@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>SNSI Admin Dashboard</title>
+
+    <!-- Leaflet CSS -->
+    <link
+        rel="stylesheet"
+        href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+        }
+        header {
+            background: #1b5e20;
+            color: white;
+            padding: 12px;
+            text-align: center;
+        }
+        #container {
+            display: flex;
+            height: calc(100vh - 60px);
+        }
+        #map {
+            flex: 2.2;
+        }
+        #panel {
+            flex: 1;
+            padding: 15px;
+            border-left: 1px solid #ccc;
+            overflow-y: auto;
+        }
+        .box {
+            margin-bottom: 25px;
+        }
+        h3 {
+            margin-top: 0;
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <h2>SNSI Admin Dashboard</h2>
+    <p>Combined Soil Suitability Map – All Districts</p>
+</header>
+
+<div id="container">
+
+    <!-- MAP -->
+    <div id="map"></div>
+
+    <!-- INFO PANEL -->
+    <div id="panel">
+
+        <div class="box">
+            <h3>District-wise SNSI Comparison</h3>
+            <canvas id="districtChart"></canvas>
+        </div>
+
+        <div class="box">
+            <h3>SNSI Legend</h3>
+            <ul>
+                <li><span style="color:#8B0000;">■</span> 1–20 : Very Poor</li>
+                <li><span style="color:#FF8C00;">■</span> 21–40 : Poor</li>
+                <li><span style="color:#FFD700;">■</span> 41–60 : Moderate</li>
+                <li><span style="color:#7CFC00;">■</span> 61–80 : Good</li>
+                <li><span style="color:#006400;">■</span> 81–100 : Excellent</li>
+            </ul>
+        </div>
+
+    </div>
+</div>
+
+<!-- Leaflet JS -->
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+<!-- Project JS files -->
+<script src="map.js"></script>
+<script src="charts.js"></script>
+
+<script>
+    // -------------------------------
+    // INIT MAP
+    // -------------------------------
+    const map = initMap("map");
+
+    // -------------------------------
+    // LOAD ADMIN MAP + CHART
+    // -------------------------------
+    loadAdminMap(map, (districtNames, snsiValues) => {
+        drawAdminDistrictChart("districtChart", districtNames, snsiValues);
+    });
+</script>
+
+</body>
+</html>
