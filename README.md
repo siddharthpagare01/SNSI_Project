@@ -1,30 +1,12 @@
-# SNSI Project
-## Soil Nutrient Suitability Index (SNSI) Based District-wise Soil Suitability Mapping
 
----
-
-## 📌 Project Overview
-This project implements a **Soil Nutrient Suitability Index (SNSI)** based system to analyze soil parameters and visualize **district-wise soil suitability maps** using GIS.
-
-### Key Features
-- 1 User = 1 District
-- Role-based access (USER / ADMIN)
-- SNSI calculation (scale 1–100)
-- Color-coded soil suitability maps
-- District-wise graphs and comparison
-- Web-based GIS visualization
-
----
-
-## 🧱 Project Structure
 
 # SNSI Project - Complete Implementation Summary
 
-## 🎯 Project Overview
+##  Project Overview
 
 The **Soil Nutrient Status Index (SNSI)** project is a full-stack web application for managing soil health data with automated scoring and visualization.
 
-## ✅ What's Been Implemented
+##  What's Been Implemented
 
 ### Backend (Python/Flask)
 1. **app.py** - RESTful API with 7 endpoints
@@ -124,38 +106,38 @@ The **Soil Nutrient Status Index (SNSI)** project is a full-stack web applicatio
 16. **Sample data** - Pre-loaded with 3 farmers
 17. **Backup system** - Automatic timestamped backups
 
-## 🔑 Key Features
+##  Key Features
 
 ### 1. Data Management
-- ✅ Manual farmer input via web form
-- ✅ Farmer ID-based upsert (insert or update)
-- ✅ Update soil properties only
-- ✅ Automatic SNSI recalculation
-- ✅ Timestamped backups
+-  Manual farmer input via web form
+-  Farmer ID-based upsert (insert or update)
+-  Update soil properties only
+-  Automatic SNSI recalculation
+-  Timestamped backups
 
 ### 2. SNSI Calculation
-- ✅ 11 soil parameters
-- ✅ Weighted scoring (pH 10%, OC 15%, etc.)
-- ✅ Threshold-based evaluation
-- ✅ 5-tier classification (Very Poor → Excellent)
-- ✅ Parameter-specific recommendations
+-  11 soil parameters
+-  Weighted scoring (pH 10%, OC 15%, etc.)
+-  Threshold-based evaluation
+-  5-tier classification (Very Poor → Excellent)
+-  Parameter-specific recommendations
 
 ### 3. Visualization
-- ✅ Interactive map (Leaflet)
-- ✅ Color-coded markers
-- ✅ Geographic filtering
-- ✅ Detailed popups
+-  Interactive map (Leaflet)
+-  Color-coded markers
+-  Geographic filtering
+-  Detailed popups
 
 ### 4. Analytics
-- ✅ Total farmers count
-- ✅ Average/min/max SNSI
-- ✅ Classification distribution
-- ✅ State-wise comparison
+-  Total farmers count
+-  Average/min/max SNSI
+-  Classification distribution
+-  State-wise comparison
 
 ### 5. Location Management
-- ✅ Hierarchical location (State/District/Subdistrict)
-- ✅ Cascading dropdowns
-- ✅ Coordinate support (Decimal/DMS)
+-  Hierarchical location (State/District/Subdistrict)
+-  Cascading dropdowns
+-  Coordinate support (Decimal/DMS)
 
 ## 📊 Soil Parameters & Weights
 
@@ -173,7 +155,7 @@ The **Soil Nutrient Status Index (SNSI)** project is a full-stack web applicatio
 | Manganese (Mn) | 4% | ppm | <2.0 / 5.0 / 10 |
 | Copper (Cu) | 4% | ppm | <0.2 / 0.5 / 1.0 |
 
-## 🚀 Getting Started
+##  Getting Started
 
 ```bash
 # 1. Navigate to project
@@ -187,7 +169,7 @@ cd SNSI_Project
 # 4. Submit farmer data and view SNSI results!
 ```
 
-## 📁 Directory Structure
+##  Directory Structure
 
 ```
 SNSI_Project/
@@ -219,7 +201,7 @@ SNSI_Project/
 └── run.sh                  # Startup script
 ```
 
-## 🎨 Algorithm Highlights
+##  Algorithm Highlights
 
 ### 1. Upsert Algorithm
 ```python
@@ -292,7 +274,7 @@ curl http://localhost:5000/api/snsi/data?state=Maharashtra
 curl http://localhost:5000/api/statistics
 ```
 
-## 🎯 Use Cases
+##  Use Cases
 
 1. **Agricultural Extension Officers**
    - Collect and manage farmer soil data
@@ -332,7 +314,7 @@ Edit `config/snsi_rules.json`:
 ### Change Classification Ranges
 Edit `snsi_rules.json` → `classifications` section
 
-## 📈 Future Enhancements
+##  Future Enhancements
 
 - [ ] GeoJSON boundary visualization
 - [ ] Batch CSV import
@@ -343,7 +325,7 @@ Edit `snsi_rules.json` → `classifications` section
 - [ ] SMS/Email alerts
 - [ ] Crop-specific recommendations
 
-## ✨ Technical Highlights
+##  Technical Highlights
 
 - **Backend**: Flask, Pandas, RESTful API
 - **Frontend**: Vanilla JavaScript, Leaflet, Responsive CSS
@@ -351,22 +333,4 @@ Edit `snsi_rules.json` → `classifications` section
 - **Maps**: OpenStreetMap tiles via Leaflet
 - **Architecture**: Modular, scalable, well-documented
 
-## 🎓 Learning Outcomes
 
-This project demonstrates:
-1. Full-stack web development
-2. RESTful API design
-3. Rule-based algorithms
-4. Data validation & sanitization
-5. Geographic visualization
-6. Responsive UI/UX
-7. CSV data management
-8. Weighted scoring systems
-
-## 📝 License
-
-MIT License - Free to use and modify
-
----
-
-**Ready to use!** The complete SNSI project is production-ready with professional code quality, comprehensive documentation, and extensible architecture. 🌱
