@@ -5,7 +5,10 @@ import os
 # Local modules
 from snsi_engine import calculate_snsi
 from data_validation import validate_soil_data
-from gis_processing import generate_geojson_for_user, generate_geojson_for_admin
+from gis_processing import (
+    generate_geojson_for_user,
+    generate_geojson_for_admin
+)
 from database import (
     init_db,
     save_soil_data,
@@ -13,30 +16,32 @@ from database import (
     get_all_latest_snsi
 )
 
+# -------------------------------
+# APP SETUP
+# -------------------------------
 app = Flask(__name__)
 app.secret_key = "snsi_secret_key"
-CORS(app)
+CORS(app, supports_credentials=True)
 
 UPLOAD_FOLDER = "../data/uploads"
 os.makedirs(UPLOAD_FOLDER, exist_ok=True)
 
 # -------------------------------
-# INIT
+# INIT DB
 # -------------------------------
 @app.before_first_request
 def initialize():
     init_db()
 
-
 # -------------------------------
-# AUTH
+# AUTH ROUTES
 # -------------------------------
 @app.route("/login", methods=["POST"])
 def login():
     data = request.json
-    user = get_user_by_username(data["username"])
 
-    if not user or user["password"] != data["password"]:
+    user = get_user_by_username(data.get("username"))
+    if not user or user["password"] != data.get("password"):
         return jsonify({"error": "Invalid credentials"}), 401
 
     session["user_id"] = user["id"]
@@ -52,8 +57,7 @@ def login():
 @app.route("/logout", methods=["POST"])
 def logout():
     session.clear()
-    return jsonify({"message": "Logged out"})
-
+    return jsonify({"message": "Logged out successfully"})
 
 # -------------------------------
 # SOIL DATA UPLOAD (USER ONLY)
@@ -67,8 +71,8 @@ def upload_soil_data():
     data["district_id"] = session["district_id"]
 
     # Validate soil parameters
-    valid, msg = validate_soil_data(data)
-    if not valid:
+    is_valid, msg = validate_soil_data(data)
+    if not is_valid:
         return jsonify({"error": msg}), 400
 
     # Calculate SNSI
@@ -82,48 +86,55 @@ def upload_soil_data():
         "SNSI": snsi_value
     })
 
-
 # -------------------------------
-# MAP FOR USER (SINGLE DISTRICT)
+# USER MAP (SINGLE DISTRICT)
 # -------------------------------
 @app.route("/map/user", methods=["GET"])
-# -------------------------------
-if __name__ == "__main__":
-    app.run(debug=True)
-# -------------------------------
-# MAIN
 def user_map():
     if session.get("role") != "USER":
         return jsonify({"error": "Unauthorized"}), 403
-    return jsonify(data)
 
-
-
-    else:
-        data = get_all_latest_snsi()
-
-    district_id = session["district_id"]
+    district_id = session.get("district_id")
     geojson = generate_geojson_for_user(district_id)
-        data = get_all_latest_snsi(district_id=district_id)
 
-        district_id = session["district_id"]
     return jsonify(geojson)
 
-def graph_data():
-    if session.get("role") == "USER":
 # -------------------------------
-@app.route("/snsi/graph-data", methods=["GET"])
+# ADMIN MAP (ALL DISTRICTS)
 # -------------------------------
-# GRAPH DATA
+@app.route("/map/admin", methods=["GET"])
+def admin_map():
+    if session.get("role") != "ADMIN":
+        return jsonify({"error": "Unauthorized"}), 403
 
     geojson = generate_geojson_for_admin()
     return jsonify(geojson)
+
 # -------------------------------
+# GRAPH / STATISTICS DATA
+# -------------------------------
+@app.route("/snsi/graph-data", methods=["GET"])
+def graph_data():
+    if session.get("role") not in ["USER", "ADMIN"]:
         return jsonify({"error": "Unauthorized"}), 403
 
-# MAP FOR ADMIN (ALL DISTRICTS)
-    if session.get("role") != "ADMIN":
-def admin_map():
-# -------------------------------
-@app.route("/map/admin", methods=["GET"])
+    if session["role"] == "USER":
+        district_id = session["district_id"]
+        data = get_all_latest_snsi(district_id=district_id)
+    else:
+        data = get_all_latest_snsi()
 
+    return jsonify(data)
+
+# -------------------------------
+# HEALTH CHECK
+# -------------------------------
+@app.route("/health", methods=["GET"])
+def health():
+    return jsonify({"status": "SNSI backend running"})
+
+# -------------------------------
+# MAIN
+# -------------------------------
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000, debug=True)
